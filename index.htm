@@ -24,7 +24,7 @@
         --green2:#10b981; /* emerald-500 alt */
         --greenGlow:#34d399; /* emerald-400 */
       }
-      html,body{height:100%}
+      html,body{height:100%; background:#000}
       /* Solid black site background */
       body{
         background:#000;
@@ -172,7 +172,7 @@
         :where(span, strong, em, p):has(+ [readonly]){display:block;margin-bottom:.4rem;color:#fff;opacity:.92;font-weight:600}
       }
       @supports not (background: color-mix(in oklab, black 10%, white)){
-        body{background: radial-gradient(1200px 600px at 20% 0%, rgba(139,92,246,.18), transparent 40%), radial-gradient(1000px 800px at 120% 100%, rgba(14,165,233,.2), transparent 35%), linear-gradient(135deg, var(--bg1), var(--bg2));}
+        body{background:#000}
       }
     </style>
   </head>
