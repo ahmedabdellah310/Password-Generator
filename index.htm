@@ -14,6 +14,14 @@
       @font-face {font-family:'CairoLocal';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/Cairo-400.ttf') format('truetype')}
       @font-face {font-family:'CairoLocal';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/Cairo-600.ttf') format('truetype')}
       @font-face {font-family:'CairoLocal';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/Cairo-700.ttf') format('truetype')}
+      /* Local Raleway font */
+      @font-face {font-family:'RalewayLocal';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/raleway/Raleway-400.ttf') format('truetype')}
+      @font-face {font-family:'RalewayLocal';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/raleway/Raleway-600.ttf') format('truetype')}
+      @font-face {font-family:'RalewayLocal';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/raleway/Raleway-700.ttf') format('truetype')}
+      @font-face {font-family:'RalewayLocal';font-style:normal;font-weight:800;font-display:swap;src:url('assets/fonts/raleway/Raleway-800.ttf') format('truetype')}
+      /* Local Ruqaa font (Amiri as alternative) */
+      @font-face {font-family:'RuqaaLocal';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/ruqaa/Amiri-Regular.ttf') format('truetype')}
+      @font-face {font-family:'RuqaaLocal';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/ruqaa/Amiri-Bold.ttf') format('truetype')}
       :root{
         --bg1:#0f172a; /* slate-900 */
         --bg2:#111827; /* gray-900 */
@@ -23,6 +31,10 @@
         --green1:#22c55e; /* emerald-500 */
         --green2:#10b981; /* emerald-500 alt */
         --greenGlow:#34d399; /* emerald-400 */
+        --btnBlue1:#9ca3af; /* silver light */
+        --btnBlue2:#4b5563; /* silver dark */
+        --blueGlow:#e5e7eb; /* silver glow */
+        --textSilver:#e5e7eb; /* silver text color */
       }
       html,body{height:100%; background:#000}
       /* Solid black site background */
@@ -32,6 +44,16 @@
         display:grid;
         place-items:center;
         margin:0;
+        color: var(--textSilver);
+        font-family: 'RalewayLocal', 'RuqaaLocal', 'CairoLocal', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        font-weight: 500;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        font-kerning: normal;
+        font-feature-settings: "kern","liga","clig","calt";
+        -webkit-text-size-adjust: 100%;
       }
       /* App frame fills the whole screen, consistent padding */
       #root > *{
@@ -50,9 +72,27 @@
         justify-items: center;
         row-gap: 12px;
         text-align: center; /* center inline content like labels/buttons */
+        color: var(--textSilver);
       }
-      /* Help center the first inner block regardless of its class */
-      #root > * > :is(main, section, div, form, article){ margin-inline: auto; }
+      /* Professional typography baseline */
+      h1,h2,h3{ font-weight:800; letter-spacing:.01em; line-height:1.25; color: var(--textSilver); }
+      h4,h5,h6{ font-weight:700; letter-spacing:.01em; line-height:1.3; color: var(--textSilver); }
+      p,span,small,label,legend,dt,dd,li{ font-weight:500; line-height:1.6; }
+      input,textarea,select{ font-family: 'RalewayLocal', 'RuqaaLocal', 'CairoLocal', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; font-weight:600; color: var(--textSilver); }
+      /* Center the primary inner block both vertically and horizontally */
+      #root > * > :is(main, section, div, form, article){
+        margin-inline: auto;
+        display:flex; flex-direction:column;
+        align-items:center; justify-content:center;
+        min-height: auto; /* shrink to content so buttons sit right under field */
+        max-width: 720px; width: 100%;
+        gap: 8px;
+      }
+      /* Ensure groups that contain buttons are centered and stacked vertically */
+      #root > * :is(.actions, .buttons, .btns){display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px}
+      /* Fallback: if buttons are direct siblings, stack them vertically */
+      #root > * button{display:block;margin-inline:auto;margin-top:8px; width:min(90%, 600px); min-height:56px; border-radius:14px}
+      button + button{ margin-left: 0; margin-top: 8px }
       /* Nuke left offsets from inner children to truly center */
       #root > * > *{ margin-left: 0 !important; }
       /* If an inner container is flex, center its items */
@@ -110,45 +150,71 @@
       /* Professional password field container and spacing */
       /* Generic visual shell (for non-input spans/divs that show the password) */
       span[class*="pass"], div[class*="pass"], [id*="pass"], [name*="pass"], [class*="pass"]{
-        display:inline-flex; align-items:center; gap:.5rem;
+        display:flex; align-items:center; justify-content:center; gap:.5rem;
         padding:.8rem 1rem; min-height:48px; line-height:1.3;
-        max-width:min(100%, 820px); width:auto;
-        border-radius:14px;
+        max-width:min(100%, 600px); width:90%;
+        margin: .75rem auto 1rem auto; /* tighter spacing */
+        border-radius:18px;
         background:
           linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
-          linear-gradient(135deg, color-mix(in oklab, var(--green1) 70%, black 15%), color-mix(in oklab, var(--green2) 70%, black 15%));
-        border:none; /* remove password box border */
+          linear-gradient(135deg, color-mix(in oklab, var(--green1) 75%, black 10%), color-mix(in oklab, var(--green2) 85%, black 5%));
+        border:1px solid color-mix(in oklab, var(--greenGlow) 40%, transparent);
         box-shadow:
-          0 8px 24px rgba(0,0,0,.35),
-          0 0 0 1px rgba(255,255,255,.05) inset,
-          0 1px 0 rgba(255,255,255,.04) inset,
-          0 0 28px color-mix(in oklab, var(--greenGlow) 35%, transparent);
+          0 0 0 1px rgba(255,255,255,.02) inset,
+          0 1px 0 rgba(255,255,255,.03) inset,
+          0 0 40px color-mix(in oklab, var(--greenGlow) 55%, transparent),
+          0 0 95px color-mix(in oklab, var(--greenGlow) 35%, transparent);
         color:#fff !important; font-family: ui-monospace, "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
-        font-size:1.1rem; letter-spacing:.03em; backdrop-filter:saturate(1.1) blur(2px);
+        font-size:1.2rem; letter-spacing:.05em; backdrop-filter:saturate(1.3) blur(3px);
         white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-        margin: .5rem 0 1rem 0; /* stack under label */
         position:relative;
-        animation: glowPulse 2.6s ease-in-out infinite;
+        animation: greenGlowPulse 3.2s ease-in-out infinite;
+      }
+      /* luminous halo around password box */
+      span[class*="pass"]::after, div[class*="pass"]::after, [id*="pass"]::after, [name*="pass"]::after, [class*="pass"]::after{
+        content:""; position:absolute; inset:-6px; border-radius:inherit; pointer-events:none;
+        background:
+          radial-gradient(120% 120% at 20% 10%, color-mix(in oklab, var(--greenGlow) 38%, transparent), transparent 60%);
+        box-shadow:
+          0 0 32px color-mix(in oklab, var(--greenGlow) 55%, transparent),
+          0 0 90px color-mix(in oklab, var(--greenGlow) 40%, transparent);
+        opacity:.35; filter: blur(6px); mix-blend-mode:screen; z-index:-1;
+        animation: neonGreen 3s ease-in-out infinite;
+      }
+      /* Enhanced glow animation */
+      @keyframes greenGlowPulse{
+        0%,100%{
+          box-shadow:
+            0 0 0 1px rgba(255,255,255,.02) inset,
+            0 1px 0 rgba(255,255,255,.04) inset,
+            0 0 35px color-mix(in oklab, var(--greenGlow) 40%, transparent),
+            0 0 80px color-mix(in oklab, var(--greenGlow) 18%, transparent);
+          border-color: color-mix(in oklab, var(--greenGlow) 45%, transparent);
+        }
+        50%{
+          box-shadow:
+            0 0 0 1px rgba(255,255,255,.03) inset,
+            0 1px 0 rgba(255,255,255,.05) inset,
+            0 0 60px color-mix(in oklab, var(--greenGlow) 70%, transparent),
+            0 0 120px color-mix(in oklab, var(--greenGlow) 35%, transparent);
+          border-color: color-mix(in oklab, var(--greenGlow) 65%, transparent);
+        }
       }
       /* Inputs: force them below the label and full width area */
       input[type="text"], input[type="password"], input[readonly]{
-        display:block; width:min(100%, 820px);
-        margin: .5rem 0 1rem 0; /* top space from label, remove left offset */
+        display:block; width:100%;
+        margin: 0 auto; /* center input */
         padding:.8rem 1rem; min-height:48px; line-height:1.3;
         border-radius:14px; color:#fff;
-        background:
-          linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
-          linear-gradient(135deg, color-mix(in oklab, var(--green1) 70%, black 15%), color-mix(in oklab, var(--green2) 70%, black 15%));
-        border:none; /* remove input border */
-        box-shadow:
-          0 8px 24px rgba(0,0,0,.35),
-          0 0 0 1px rgba(255,255,255,.05) inset,
-          0 1px 0 rgba(255,255,255,.04) inset,
-          0 0 28px color-mix(in oklab, var(--greenGlow) 35%, transparent);
+        background:transparent;
+        border:none;
+        box-shadow:none;
         font-family: ui-monospace, "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
-        font-size:1.1rem; letter-spacing:.03em; backdrop-filter:saturate(1.1) blur(2px);
-        animation: glowPulse 2.6s ease-in-out infinite;
+        font-size:1.2rem; letter-spacing:.05em;
+        text-align:center;
         white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+        position:relative;
+        z-index:1;
       }
       @keyframes glowPulse{
         0%,100%{ filter: drop-shadow(0 0 0 color-mix(in oklab, var(--greenGlow) 0%, transparent)); }
@@ -161,8 +227,170 @@
         border-color: rgba(255,255,255,.25);
         box-shadow: 0 12px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06) inset;
       }
-      /* Better spacing between consecutive buttons */
-      button + button{ margin-left: 10px }
+      /* Better spacing between consecutive buttons (vertical stack) */
+      button + button{ margin-left: 0; margin-top: 8px }
+
+      /* Override: Dark blue buttons with professional glow */
+      button, [type=button], [type=submit]{
+        background: linear-gradient(135deg, var(--btnBlue1), var(--btnBlue2)) !important;
+        color: var(--textSilver) !important;
+        font-family: 'RalewayLocal', 'CairoLocal', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        font-weight: 700;
+        font-size: clamp(16px, 2vw, 18px);
+        line-height: 1;
+        padding: 14px 20px;
+        letter-spacing: .02em;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        box-shadow:
+          0 8px 24px rgba(0,0,0,.45),
+          0 0 0 1px rgba(255,255,255,.06) inset,
+          0 1px 0 rgba(255,255,255,.05) inset,
+          0 0 28px color-mix(in oklab, var(--blueGlow) 50%, transparent),
+          0 0 60px color-mix(in oklab, var(--blueGlow) 35%, transparent);
+        text-shadow:
+          0 1px 2px rgba(0,0,0,.55),
+          0 0 6px rgba(229, 231, 235, .45);
+        transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+        position:relative;
+        overflow:hidden;
+        isolation:isolate; /* ensure blur/fx stay inside button */
+        animation: bluePulse 3s ease-in-out infinite;
+      }
+      /* Make disabled buttons look the same shape and clarity */
+      button:disabled, [type=button]:disabled, [type=submit]:disabled{
+        opacity: 1 !important;
+        filter: none !important;
+        color: var(--textSilver) !important;
+      }
+      /* Frosted blur layer */
+      button::before, [type=button]::before, [type=submit]::before{
+        content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+        background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+        backdrop-filter: blur(0) saturate(1.15);
+        -webkit-backdrop-filter: blur(0) saturate(1.15);
+        opacity:.18; /* keep it very light so text stays crisp */
+        z-index:0;
+      }
+      button::after, [type=button]::after, [type=submit]::after{
+        content:""; position:absolute; inset:-6px; border-radius:inherit;
+        background:
+          radial-gradient(120% 120% at 15% 10%, color-mix(in oklab, var(--blueGlow) 40%, transparent), transparent 60%);
+        box-shadow:
+          0 0 28px color-mix(in oklab, var(--blueGlow) 45%, transparent),
+          0 0 80px color-mix(in oklab, var(--blueGlow) 35%, transparent);
+        opacity:.35; pointer-events:none; mix-blend-mode:screen; filter: blur(6px);
+        z-index:-1; /* sit outside text for strong glow */
+        animation: neonGlow 2.6s ease-in-out infinite;
+      }
+      button:hover, [type=button]:hover, [type=submit]:hover,
+      button:focus-visible, [type=button]:focus-visible, [type=submit]:focus-visible{
+        transform: translateY(-1px);
+        box-shadow:
+          0 12px 32px rgba(0,0,0,.55),
+          0 0 0 1px rgba(255,255,255,.07) inset,
+          0 1px 0 rgba(255,255,255,.06) inset,
+          0 0 36px color-mix(in oklab, var(--blueGlow) 55%, transparent);
+        filter: saturate(1.1);
+      }
+      /* Slight blur pulse to emphasize effect */
+      button:hover::before, [type=button]:hover::before, [type=submit]:hover::before{
+        backdrop-filter: blur(8px) saturate(1.25);
+        -webkit-backdrop-filter: blur(8px) saturate(1.25);
+      }
+      @keyframes bluePulse{
+        0%,100%{ filter: drop-shadow(0 0 0 color-mix(in oklab, var(--blueGlow) 0%, transparent)); }
+        50%{ filter: drop-shadow(0 0 16px color-mix(in oklab, var(--blueGlow) 45%, transparent)); }
+      }
+      @keyframes neonGlow{
+        0%,100%{ opacity:.28; filter: blur(5px); }
+        50%{ opacity:.5; filter: blur(8px); }
+      }
+
+      /* Green glowing label for the password text above the box */
+      :is(label, p, span, strong, small, h4, h5)
+        :is([for*="pass" i], [for*="password" i]),
+      :is(label[for*="pass" i], label[for*="password" i]),
+      :is(p, span, strong, small, h4, h5)[class*="pass" i],
+      :is(p, span, strong, small, h4, h5)[id*="pass" i],
+      /* any label-like element immediately followed by the password box */
+      :is(label, p, span, strong, small, h4, h5):has(+ :is(span[class*="pass"], div[class*="pass"], [id*="pass"], [name*="pass"], [class*="pass"])){
+        font-family: 'RalewayLocal', 'CairoLocal', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        font-weight: 900; /* make it extra bold */
+        font-size: clamp(14px, 2.2vw, 18px);
+        color: color-mix(in oklab, var(--greenGlow) 90%, white 10%);
+        letter-spacing: .02em;
+        text-shadow:
+          0 0 0 rgba(0,0,0,0),
+          0 2px 10px color-mix(in oklab, var(--greenGlow) 45%, transparent),
+          0 0 18px color-mix(in oklab, var(--greenGlow) 55%, transparent);
+        filter: drop-shadow(0 0 10px color-mix(in oklab, var(--greenGlow) 35%, transparent));
+        animation: greenTextPulse 3s ease-in-out infinite;
+      }
+      /* Arabic translation directly under the 'your password' label */
+      :is(label, p, span, strong, small, h4, h5)
+        :is([for*="pass" i], [for*="password" i])::after,
+      :is(label[for*="pass" i], label[for*="password" i])::after,
+      :is(p, span, strong, small, h4, h5)[class*="pass" i]::after,
+      :is(p, span, strong, small, h4, h5)[id*="pass" i]::after,
+      :is(label, p, span, strong, small, h4, h5):has(+ :is(span[class*="pass"], div[class*="pass"], [id*="pass"], [name*="pass"], [class*="pass"]))::after{
+        content: "كلمة المرور الخاصة بك";
+        display:block; margin-top:.25rem;
+        font-family: 'RuqaaLocal', 'CairoLocal', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        font-weight:700; font-size: clamp(12px, 1.8vw, 16px);
+        color: var(--textSilver);
+        opacity: .98;
+        text-shadow:
+          0 2px 10px rgba(255,255,255,.5),
+          0 0 22px rgba(255,255,255,.55),
+          0 0 34px rgba(255,255,255,.45);
+        filter: drop-shadow(0 0 10px rgba(255,255,255,.4));
+      }
+      @keyframes greenTextPulse{
+        0%,100%{ text-shadow: 0 2px 8px color-mix(in oklab, var(--greenGlow) 35%, transparent), 0 0 14px color-mix(in oklab, var(--greenGlow) 40%, transparent) }
+        50%{ text-shadow: 0 2px 12px color-mix(in oklab, var(--greenGlow) 60%, transparent), 0 0 24px color-mix(in oklab, var(--greenGlow) 70%, transparent) }
+      }
+
+      /* Language-aware font helpers */
+      :lang(en){ font-family: 'RalewayLocal', 'CairoLocal', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+      :lang(ar){ font-family: 'RuqaaLocal', 'CairoLocal', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+      
+      /* Glowing bilingual title: assume the first heading-like element is the title */
+      #root > * :is(h1,h2,h3,p,span,strong):first-of-type{
+        font-family: 'RalewayLocal', 'CairoLocal', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        font-weight: 800;
+        font-size: clamp(24px, 3.2vw, 36px);
+        line-height: 1.2;
+        color: var(--textSilver);
+        text-shadow:
+          0 0 0 rgba(0,0,0,0),
+          0 2px 12px rgba(59,130,246,.25),
+          0 0 24px color-mix(in oklab, var(--blueGlow) 45%, transparent);
+        filter: drop-shadow(0 0 14px color-mix(in oklab, var(--blueGlow) 25%, transparent));
+        margin: 4px 0 10px 0;
+        letter-spacing: .01em;
+        text-align:center;
+        animation: titlePulse 3.2s ease-in-out infinite;
+      }
+      /* Arabic translation under it with same glow */
+      #root > * :is(h1,h2,h3,p,span,strong):first-of-type::after{
+        content: "أنشئ كلمة المرور الخاصة بك";
+        display:block;
+        margin-top:.35rem;
+        font-weight:700;
+        font-family: 'RuqaaLocal', 'CairoLocal', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        font-size: clamp(14px, 2vw, 18px);
+        color: var(--textSilver);
+        opacity:.95;
+        text-shadow:
+          0 2px 10px rgba(59,130,246,.22),
+          0 0 20px color-mix(in oklab, var(--blueGlow) 40%, transparent);
+        filter: drop-shadow(0 0 12px color-mix(in oklab, var(--blueGlow) 22%, transparent));
+      }
+      @keyframes titlePulse{
+        0%,100%{ text-shadow: 0 2px 10px rgba(59,130,246,.18), 0 0 18px color-mix(in oklab, var(--blueGlow) 30%, transparent); }
+        50%     { text-shadow: 0 2px 14px rgba(59,130,246,.35), 0 0 28px color-mix(in oklab, var(--blueGlow) 55%, transparent); }
+      }
       
       /* Ensure label sits above the field */
       label, [class*="label"], [class*="title"]{display:block;margin-bottom:.4rem;color:#fff;opacity:.92;font-weight:600}
