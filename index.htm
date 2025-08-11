@@ -25,12 +25,9 @@
         --greenGlow:#34d399; /* emerald-400 */
       }
       html,body{height:100%}
-      /* Cinematic background */
+      /* Solid black site background */
       body{
-        background:
-          radial-gradient(1200px 600px at 20% 0%, color-mix(in oklab, var(--glow2) 18%, transparent), transparent 40%),
-          radial-gradient(1000px 800px at 120% 100%, color-mix(in oklab, var(--glow1) 20%, transparent), transparent 35%),
-          linear-gradient(135deg, var(--bg1), var(--bg2));
+        background:#000;
         min-height:100vh;
         display:grid;
         place-items:center;
@@ -46,7 +43,8 @@
         border-radius: 0;
         backdrop-filter:saturate(1.1) blur(3px);
         border: none; /* remove frame border */
-        box-shadow: 0 10px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.03) inset;
+        background:#000; /* make outer frame black */
+        box-shadow: 0 10px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.02) inset;
         display: grid; /* center inner content */
         place-items: center;
         justify-items: center;
